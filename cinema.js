@@ -131,13 +131,13 @@ al=vC;
    const rake=d=>Math.max(0,d-4.2)*.155, sh=new THREE.Shape(),w=.36,hh=.98,rr=.17;sh.moveTo(-w,0);sh.lineTo(-w*.94,hh-rr);sh.quadraticCurveTo(-w*.9,hh,-w*.9+rr,hh);sh.lineTo(w*.9-rr,hh);sh.quadraticCurveTo(w*.9,hh,w*.94,hh-rr);sh.lineTo(w,0);sh.closePath();
    const back=new THREE.ExtrudeGeometry(sh,{depth:.1,bevelEnabled:true,bevelSize:.035,bevelThickness:.045,bevelSegments:3,curveSegments:6}),arm=box(.075,.52,.5),mtx=[],am=[],o=new THREE.Object3D(),cols=[],base=C(l.seat);
    const seats=[];const half=l.kind==='wrap'?7:8;
-   for(let d=6,row=0;d<=19.2;d+=1.22,row++)for(let k=-half;k<=half;k++){if(l.kind!=='scope'&&(Math.abs(k)===4))continue;const x=k*.86,dd=d-x*x*.013;const y=rake(d);seats.push({x,y,z:zs+dd,row,k});o.position.set(x,y+.12,zs+dd);o.rotation.set(-.15,-x*.014,0,'YXZ');o.updateMatrix();mtx.push(o.matrix.clone());cols.push(base.clone().multiplyScalar(.82+Math.random()*.36));
+   for(let d=6,row=0;d<=21.7;d+=1.22,row++)for(let k=-half;k<=half;k++){if(l.kind!=='scope'&&(Math.abs(k)===4))continue;const x=k*.86,dd=d-x*x*.013;const y=rake(d);seats.push({x,y,z:zs+dd,row,k});o.position.set(x,y+.12,zs+dd);o.rotation.set(-.15,-x*.014,0,'YXZ');o.updateMatrix();mtx.push(o.matrix.clone());cols.push(base.clone().multiplyScalar(.82+Math.random()*.36));
      o.position.set(x-.43,y+.36,zs+dd-.24);o.rotation.set(0,-x*.014,0);o.updateMatrix();am.push(o.matrix.clone())}
    const sm=new THREE.InstancedMesh(back,prop(l.seat),mtx.length);mtx.forEach((m,k)=>{sm.setMatrixAt(k,m);sm.setColorAt(k,cols[k])});g.add(sm);const ar=new THREE.InstancedMesh(arm,prop('#0c0a0a',{rim:.6}),am.length);am.forEach((m,k)=>ar.setMatrixAt(k,m));g.add(ar);
    // 단
-   for(let d=6;d<=19.2;d+=1.22)put(box(W*2,rake(d)+.02,1.24),prop(l.floor,{rim:.15}),0,rake(d)/2-.01,zs+d-.1);
+   for(let d=6;d<=21.7;d+=1.22)put(box(W*2,rake(d)+.02,1.24),prop(l.floor,{rim:.15}),0,rake(d)/2-.01,zs+d-.1);
    // 통로 발밑등
-   const led=this.mat(u({}),`gl_FragColor=vec4(vec3(1.,.62,.25)*(.28+.5*uHouse),1.);`);for(const s of[-1,1])for(let d=6;d<=19.2;d+=1.22)put(box(.5,.02,.03),led,s*(W-.62),rake(d)+.03,zs+d+.5);
+   const led=this.mat(u({}),`gl_FragColor=vec4(vec3(1.,.62,.25)*(.28+.5*uHouse),1.);`);for(const s of[-1,1])for(let d=6;d<=21.7;d+=1.22)put(box(.5,.02,.03),led,s*(W-.62),rake(d)+.03,zs+d+.5);
    // 관객
    const skin=prop('#6b4a3a'),hair=prop('#1c1512',{rim:1.8}),cloth=[prop('#39455a'),prop('#6a3434'),prop('#4a5140'),prop('#7a6a50')],sp=new THREE.SphereGeometry(1,18,14),pick=(r,k)=>seats.find(s=>s.row===r&&s.k===k);
    const man=(s,c=0)=>{if(!s)return;const {x,y,z}=s,yy=y+.12,lg=c%3===1,q=(c*37%10/10-.5)*.05;const h=put(sp,hair,x+q,yy+(lg?1.03:1.07),z-.15);h.scale.set(lg?.135:.108,lg?.21:.15,.13);h.rotation.z=q*2.5;if(!lg)for(const e of[-1,1]){const a=put(sp,skin,x+q+e*.108,yy+1.045,z-.16);a.scale.set(.016,.032,.022)}else{const b=put(sp,hair,x+q,yy+.93,z-.09);b.scale.set(.12,.16,.07)}const b=put(sp,cloth[c%4],x,yy+.8,z-.17);b.scale.set(.29,.24,.15)};
